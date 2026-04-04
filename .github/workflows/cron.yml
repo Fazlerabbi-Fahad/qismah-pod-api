@@ -1,0 +1,14 @@
+name: Run Scheduler
+
+on:
+  schedule:
+    - cron: '* * * * *'   # every minute
+  workflow_dispatch:        # allows manual trigger
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping scheduler endpoint
+        run: |
+          curl -s https://qismah-hub-api.vercel.app/api/cron/run
